@@ -1,6 +1,6 @@
-const CACHE = 'idea-collector-v5';
+const CACHE = 'idea-collector-v6';
 const ASSETS = [
-  './', './index.html', './app.css', './app.js',
+  './', './index.html', './app.css', './homebar.css', './app.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 self.addEventListener('install', (e) => {
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('idea-collector-v') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

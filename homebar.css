@@ -1,0 +1,79 @@
+.jerry-homebar#jerry-homebar {
+  --jerry-homebar-height: 38px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--jerry-homebar-height);
+  gap: 10px;
+  position: relative;
+  z-index: 30;
+  min-width: 0;
+  width: 100%;
+  height: var(--jerry-homebar-height);
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid #344766;
+  background: #15243d;
+  color: #e4edfc;
+  font: 500 13px/1.2 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  isolation: isolate;
+}
+#jerry-homebar .jerry-homebar__home,
+#jerry-homebar .jerry-homebar__links a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  color: #e4edfc;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#jerry-homebar .jerry-homebar__home {
+  padding: 0 9px 0 5px;
+  color: #fff;
+  font-weight: 700;
+}
+#jerry-homebar .jerry-homebar__home span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #35598e;
+  color: #fff;
+  font-size: 13px;
+}
+#jerry-homebar .jerry-homebar__links {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 1 1 auto;
+  gap: 3px;
+  min-width: 0;
+  overflow: auto hidden;
+  margin: 0;
+  padding: 0 1px;
+  border: 0;
+  background: transparent;
+  scrollbar-width: none;
+}
+#jerry-homebar .jerry-homebar__links::-webkit-scrollbar { display: none; }
+#jerry-homebar a:hover,
+#jerry-homebar a[aria-current="page"] { color: #fff; background: #293f63; }
+#jerry-homebar a:focus-visible { outline: 2px solid #a9c9ff; outline-offset: -2px; }
+@media (max-width: 520px) {
+  .jerry-homebar#jerry-homebar { --jerry-homebar-height: 42px; gap: 3px; padding: 0 5px; }
+  #jerry-homebar .jerry-homebar__home, #jerry-homebar .jerry-homebar__links a { min-height: 36px; }
+}
+@media print { .jerry-homebar#jerry-homebar { display: none; } }
