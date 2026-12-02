@@ -4,7 +4,8 @@ const ASSETS = [
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  const freshAssets = ASSETS.map((asset) => new Request(asset, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(freshAssets)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
